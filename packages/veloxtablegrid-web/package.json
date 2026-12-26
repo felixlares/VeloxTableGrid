@@ -2,6 +2,12 @@
   "name": "@veloxtablegrid/web",
   "version": "0.1.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/felixlares/VeloxTableGrid.git",
+    "directory": "packages/veloxtablegrid-web"
+  },
+  "homepage": "https://github.com/felixlares/VeloxTableGrid#readme",
   "type": "module",
   "description": "Framework-agnostic virtualized & paginated Web SDK and <velox-table-grid> Web Component for millions of rows.",
   "keywords": [

@@ -35,6 +35,12 @@ veloxtablegrid/
 
 ---
 
+## Binarios Precompilados y Bundle Web (Sin Instalar Rust ni Node)
+
+Descarga los binarios listos para ejecutar en **Windows, Linux y macOS** (`veloxtablegrid-server`) junto con el bundle frontend embebible (`veloxtablegrid-web-dist`) desde **[GitHub Releases](https://github.com/felixlares/VeloxTableGrid/releases)**.
+
+---
+
 ## Inicio Rápido 1: Demo Web Local (1M–3M filas en Web Worker)
 
 ```powershell
