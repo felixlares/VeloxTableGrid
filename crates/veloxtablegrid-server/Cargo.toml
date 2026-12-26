@@ -1,0 +1,18 @@
+[package]
+name = "veloxtablegrid-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Ultra-low-latency Axum HTTP and VTG1 binary API server for VeloxTableGrid."
+
+[dependencies]
+veloxtablegrid-core = { path = "../veloxtablegrid-core" }
+veloxtablegrid-sqlx = { path = "../veloxtablegrid-sqlx" }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors", "compression-gzip", "compression-br", "fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

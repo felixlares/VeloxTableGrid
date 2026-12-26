@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/veloxtablegrid-core",
+    "crates/veloxtablegrid-sqlx",
+    "crates/veloxtablegrid-server",
+    "crates/veloxtablegrid-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/veloxtablegrid/veloxtablegrid"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

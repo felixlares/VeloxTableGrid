@@ -1,0 +1,448 @@
+/* VeloxTableGrid — Scoped Grid Stylesheet (Zero global html/body resets) */
+.vtg-grid-root {
+  --vtg-bg: #0b1020;
+  --vtg-surface: #121a2f;
+  --vtg-surface-alt: #162038;
+  --vtg-header-bg: #17233f;
+  --vtg-border: #24314f;
+  --vtg-text: #e6edf7;
+  --vtg-text-header: #cbd5e1;
+  --vtg-muted: #8ea0bf;
+  --vtg-accent: #3b82f6;
+  --vtg-accent-soft: rgba(59, 130, 246, 0.18);
+  --vtg-link: #60a5fa;
+  --vtg-link-hover: #93c5fd;
+  --vtg-row-hover: rgba(59, 130, 246, 0.1);
+  --vtg-row-alt: rgba(255, 255, 255, 0.02);
+  --vtg-font: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: var(--vtg-font);
+  background: var(--vtg-surface);
+  color: var(--vtg-text);
+  border: 1px solid var(--vtg-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vtg-grid-root *,
+.vtg-grid-root *::before,
+.vtg-grid-root *::after {
+  box-sizing: border-box;
+}
+
+/* Optional built-in light theme: add class="vtg-theme-light" to <velox-table-grid> */
+.vtg-grid-root.vtg-theme-light {
+  --vtg-bg: #ffffff;
+  --vtg-surface: #ffffff;
+  --vtg-surface-alt: #f8fafc;
+  --vtg-header-bg: #f1f5f9;
+  --vtg-border: #cbd5e1;
+  --vtg-text: #0f172a;
+  --vtg-text-header: #334155;
+  --vtg-muted: #64748b;
+  --vtg-accent: #2563eb;
+  --vtg-accent-soft: rgba(37, 99, 235, 0.14);
+  --vtg-link: #2563eb;
+  --vtg-link-hover: #1d4ed8;
+  --vtg-row-hover: rgba(37, 99, 235, 0.07);
+  --vtg-row-alt: rgba(15, 23, 42, 0.025);
+}
+
+.vtg-grid-root .vtg-header-wrap {
+  overflow: hidden;
+  background: var(--vtg-header-bg);
+  border-bottom: 1px solid var(--vtg-border);
+  flex-shrink: 0;
+}
+
+.vtg-grid-root .vtg-header-row {
+  display: flex;
+  height: 36px;
+}
+
+.vtg-grid-root .vtg-hcell {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vtg-text-header);
+  border-right: 1px solid var(--vtg-border);
+  user-select: none;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vtg-grid-root .vtg-hcell:hover {
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.vtg-grid-root .vtg-hcell.vtg-dragging {
+  opacity: 0.45;
+}
+
+.vtg-grid-root .vtg-sort-icon {
+  margin-left: 4px;
+  font-size: 10px;
+  color: var(--vtg-link);
+}
+
+.vtg-grid-root .vtg-viewport-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.vtg-grid-root .vtg-viewport {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  will-change: scroll-position;
+}
+
+.vtg-grid-root .vtg-spacer {
+  position: relative;
+}
+
+.vtg-grid-root .vtg-rows-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.vtg-grid-root .vtg-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--vtg-border) 55%, transparent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.vtg-grid-root .vtg-row-alt {
+  background: var(--vtg-row-alt);
+}
+
+.vtg-grid-root .vtg-row:hover {
+  background: var(--vtg-row-hover);
+}
+
+.vtg-grid-root .vtg-row-selected {
+  background: var(--vtg-accent-soft) !important;
+}
+
+.vtg-grid-root .vtg-cell {
+  flex-shrink: 0;
+  padding: 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-right: 1px solid color-mix(in srgb, var(--vtg-border) 35%, transparent);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.vtg-grid-root .vtg-align-left { justify-content: flex-start; }
+.vtg-grid-root .vtg-align-center { justify-content: center; }
+.vtg-grid-root .vtg-align-right { justify-content: flex-end; }
+
+.vtg-grid-root .vtg-cell-link {
+  color: var(--vtg-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.vtg-grid-root .vtg-cell-link:hover {
+  color: var(--vtg-link-hover);
+  text-decoration: underline;
+}
+
+.vtg-grid-root .vtg-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.vtg-grid-root .vtg-pill-open { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.vtg-grid-root .vtg-pill-cleared { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+.vtg-grid-root .vtg-pill-expired { background: rgba(148, 163, 184, 0.22); color: #94a3b8; }
+.vtg-grid-root .vtg-pill-failed { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+.vtg-grid-root .vtg-pill-s { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+.vtg-grid-root .vtg-pill-a { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.vtg-grid-root .vtg-pill-b { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.vtg-grid-root .vtg-pill-c { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.vtg-grid-root .vtg-pill-north,
+.vtg-grid-root .vtg-pill-east,
+.vtg-grid-root .vtg-pill-west,
+.vtg-grid-root .vtg-pill-south,
+.vtg-grid-root .vtg-pill-abyss {
+  background: rgba(139, 92, 246, 0.18);
+  color: #a78bfa;
+}
+
+.vtg-grid-root .vtg-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--vtg-header-bg);
+  border-top: 1px solid var(--vtg-border);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.vtg-grid-root .vtg-footer-totals {
+  display: flex;
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vtg-grid-root .vtg-footer-totals div {
+  display: flex;
+  gap: 6px;
+}
+
+.vtg-grid-root .vtg-footer-totals span {
+  color: var(--vtg-muted);
+}
+
+.vtg-grid-root .vtg-colvis-menu {
+  position: absolute;
+  top: 40px;
+  right: 12px;
+  z-index: 50;
+  background: var(--vtg-header-bg);
+  color: var(--vtg-text);
+  border: 1px solid var(--vtg-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.vtg-grid-root .vtg-colvis-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--vtg-link);
+}
+
+.vtg-grid-root .vtg-colvis-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.vtg-grid-root .vtg-hidden {
+  display: none !important;
+}
+
+.vtg-grid-root .vtg-error-banner {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.vtg-grid-root .vtg-state-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--vtg-surface) 88%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.vtg-grid-root .vtg-state-querying {
+  background: color-mix(in srgb, var(--vtg-surface) 72%, transparent);
+}
+
+.vtg-grid-root .vtg-state-card {
+  max-width: 520px;
+  width: 100%;
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: var(--vtg-header-bg);
+  border: 1px solid var(--vtg-border);
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.vtg-grid-root .vtg-state-card-compact {
+  max-width: 340px;
+  padding: 18px 22px;
+}
+
+.vtg-grid-root .vtg-spinner {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 10px;
+  border: 3px solid color-mix(in srgb, var(--vtg-accent) 25%, transparent);
+  border-top-color: var(--vtg-accent);
+  border-radius: 50%;
+  animation: vtg-spin 0.75s linear infinite;
+}
+
+.vtg-grid-root .vtg-elapsed {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--vtg-link);
+}
+
+@keyframes vtg-spin {
+  to { transform: rotate(360deg); }
+}
+
+.vtg-grid-root .vtg-state-error .vtg-state-card {
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.vtg-grid-root .vtg-state-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vtg-text);
+  margin-bottom: 8px;
+}
+
+.vtg-grid-root .vtg-state-error .vtg-state-title {
+  color: #f87171;
+}
+
+.vtg-grid-root .vtg-state-detail {
+  font-size: 13px;
+  color: var(--vtg-muted);
+  word-break: break-word;
+}
+
+.vtg-grid-root .vtg-state-hint {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--vtg-muted);
+}
+
+.vtg-grid-root .vtg-state-hint code {
+  color: var(--vtg-link);
+}
+
+.vtg-grid-root .vtg-retry-btn {
+  margin-top: 14px;
+  background: var(--vtg-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vtg-grid-root .vtg-retry-btn:hover {
+  filter: brightness(1.1);
+}
+
+.vtg-grid-root .vtg-cancel-btn {
+  margin-top: 12px;
+  background: transparent;
+  color: var(--vtg-muted);
+  border: 1px solid var(--vtg-border);
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vtg-grid-root .vtg-cancel-btn:hover {
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.vtg-grid-root .vtg-pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vtg-grid-root .vtg-page-size,
+.vtg-grid-root .vtg-pg-jump input {
+  background: var(--vtg-bg);
+  color: var(--vtg-text);
+  border: 1px solid var(--vtg-border);
+  border-radius: 5px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.vtg-grid-root .vtg-pg-jump {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--vtg-muted);
+}
+
+.vtg-grid-root .vtg-pg-jump input {
+  width: 66px;
+  text-align: center;
+}
+
+.vtg-grid-root .vtg-pg-btn {
+  background: var(--vtg-surface-alt);
+  color: var(--vtg-text);
+  border: 1px solid var(--vtg-border);
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.vtg-grid-root .vtg-pg-btn:hover:not(:disabled) {
+  border-color: var(--vtg-accent);
+}
+
+.vtg-grid-root .vtg-pg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.vtg-grid-root .vtg-row-skeleton {
+  pointer-events: none;
+}
+
+.vtg-grid-root .vtg-skel-bar {
+  display: inline-block;
+  width: 72%;
+  height: 11px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.26) 50%, rgba(148,163,184,0.12) 75%);
+  background-size: 200% 100%;
+  animation: vtg-shimmer 1.1s infinite linear;
+}
+
+@keyframes vtg-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

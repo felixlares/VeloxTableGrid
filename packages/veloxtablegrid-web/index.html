@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloxTableGrid — 1,000,000+ Rows × 17 Columns Open-Source Grid</title>
+</head>
+<body>
+  <div id="app">
+    <header class="vtg-demo-header">
+      <div class="vtg-demo-brand">
+        <span class="vtg-badge-brand">VTG⚡</span>
+        <div>
+          <h1>VeloxTableGrid</h1>
+          <p>Rust + WASM + Virtualized Web Grid (1,000,000+ rows × 17 cols)</p>
+        </div>
+      </div>
+
+      <div class="vtg-demo-controls">
+        <label class="vtg-ctrl">
+          <span>Navigation</span>
+          <select id="scrollMode">
+            <option value="paginated" selected>Paginated (Solid Scroll)</option>
+            <option value="virtual">Infinite Virtual Scroll</option>
+          </select>
+        </label>
+
+        <label class="vtg-ctrl">
+          <span>Engine</span>
+          <select id="engineMode">
+            <option value="local" selected>Local Columnar Worker (1M rows)</option>
+            <option value="http-binary">HTTP Server (VTG1 Binary)</option>
+            <option value="http-json">HTTP Server (JSON)</option>
+          </select>
+        </label>
+
+        <label class="vtg-ctrl">
+          <span>Rows (Local)</span>
+          <select id="localRowCount">
+            <option value="100000">100,000</option>
+            <option value="1000000" selected>1,000,000</option>
+            <option value="3000000">3,000,000</option>
+          </select>
+        </label>
+
+        <label class="vtg-ctrl">
+          <span>Status ⚡</span>
+          <select id="filterStatusFast">
+            <option value="">All</option>
+            <option value="1">OPEN</option>
+            <option value="2">CLEARED</option>
+            <option value="3">FAILED</option>
+            <option value="4">EXPIRED</option>
+          </select>
+        </label>
+
+        <label class="vtg-ctrl">
+          <span>Status (Raw SQL)</span>
+          <select id="filterStatus">
+            <option value="">All</option>
+            <option value="OPEN">OPEN</option>
+            <option value="CLEARED">CLEARED</option>
+            <option value="FAILED">FAILED</option>
+            <option value="EXPIRED">EXPIRED</option>
+          </select>
+        </label>
+
+        <label class="vtg-ctrl">
+          <span>Realm</span>
+          <select id="filterRealm">
+            <option value="">All</option>
+            <option value="NORTH">NORTH</option>
+            <option value="EAST">EAST</option>
+            <option value="WEST">WEST</option>
+            <option value="SOUTH">SOUTH</option>
+            <option value="ABYSS">ABYSS</option>
+          </select>
+        </label>
+
+        <label class="vtg-ctrl">
+          <span>Year</span>
+          <select id="filterYear">
+            <option value="">All</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+          </select>
+        </label>
+
+        <div class="vtg-ctrl vtg-search-box">
+          <span>Search</span>
+          <div class="vtg-search-row">
+            <input id="globalSearch" type="search" placeholder="Kingdom, adventurer, ID, QST..." />
+            <label class="vtg-smart-label" title="Split by space, all tokens must match">
+              <input id="smartMatch" type="checkbox" checked /> Smart
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="vtg-hud" id="perfHud">
+      <div class="vtg-hud-item"><span>Source</span><strong id="hudSource">—</strong></div>
+      <div class="vtg-hud-item"><span>Total Rows</span><strong id="hudTotal">—</strong></div>
+      <div class="vtg-hud-item"><span>Filtered</span><strong id="hudFiltered">—</strong></div>
+      <div class="vtg-hud-item"><span>Query Time</span><strong id="hudQueryMs">—</strong></div>
+      <div class="vtg-hud-item"><span>DOM Rows</span><strong id="hudDomRows">—</strong></div>
+      <div class="vtg-hud-item"><span>Cached Blocks</span><strong id="hudBlocks">—</strong></div>
+      <div class="vtg-hud-item"><span>Selected</span><strong id="hudSelected">0</strong></div>
+      <div class="vtg-hud-actions">
+        <button id="btnRefresh" type="button">Refresh</button>
+        <button id="btnReset" type="button">Reset Grid</button>
+        <button id="btnColVis" type="button">Columns</button>
+        <button id="btnJumpMid" type="button">Jump to 50%</button>
+        <button id="btnJumpEnd" type="button">Jump to End</button>
+      </div>
+    </section>
+
+    <main class="vtg-main">
+      <velox-table-grid id="mainGrid" api-url="http://127.0.0.1:8088" scroll-mode="paginated" page-size="500"></velox-table-grid>
+    </main>
+  </div>
+
+  <script type="module" src="/src/demo.ts"></script>
+</body>
+</html>

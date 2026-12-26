@@ -1,0 +1,35 @@
+{
+  "baseTable": "guild_quests",
+  "fromClause": "guild_quests LEFT JOIN kingdoms AS k ON guild_quests.kingdom_id = k.id LEFT JOIN adventurers AS adv ON guild_quests.adventurer_id = adv.id LEFT JOIN guild_masters AS gm ON guild_quests.guild_master_id = gm.id LEFT JOIN quest_issuers AS qi ON guild_quests.issuer_id = qi.id LEFT JOIN quest_ranks AS qr ON guild_quests.rank_id = qr.id LEFT JOIN quest_statuses AS qs ON guild_quests.status_id = qs.id",
+  "baseWhere": "guild_quests.archived_at IS NULL",
+  "primaryKey": "guild_quests.id",
+  "computedTotals": [
+    {
+      "name": "roi_pct",
+      "numerator": "net_gold",
+      "denominator": "gold_bounty",
+      "scale": 100.0
+    }
+  ],
+  "columns": [
+    { "name": "id", "sqlExpr": "guild_quests.id", "label": "Quest # ⚡", "colType": "int64", "align": "right", "searchable": true, "defaultWidth": 98 },
+    { "name": "quest_code", "sqlExpr": "guild_quests.quest_code", "label": "Quest Code", "colType": "text", "align": "left", "searchable": true, "defaultWidth": 128 },
+    { "name": "kingdom_id", "sqlExpr": "guild_quests.kingdom_id", "label": "Kingdom ID", "colType": "int64", "align": "right", "visible": false, "defaultWidth": 80 },
+    { "name": "kingdom_name", "sqlExpr": "k.name", "sortExpr": "guild_quests.kingdom_id", "label": "Kingdom ⚡", "colType": "text", "align": "left", "searchable": true, "defaultWidth": 195 },
+    { "name": "adventurer_name", "sqlExpr": "adv.full_name", "sortExpr": "guild_quests.adventurer_id", "label": "Adventurer (VTG)", "colType": "text", "align": "left", "searchable": true, "defaultWidth": 165 },
+    { "name": "guild_master", "sqlExpr": "gm.full_name", "label": "Guild Master (Raw SQL)", "colType": "text", "align": "left", "searchable": true, "defaultWidth": 185 },
+    { "name": "posted_on", "sqlExpr": "DATE_FORMAT(guild_quests.posted_on, '%Y-%m-%d')", "sortExpr": "guild_quests.posted_on", "label": "Posted On ⚡", "colType": "date", "align": "center", "defaultWidth": 116 },
+    { "name": "expires_on", "sqlExpr": "DATE_FORMAT(guild_quests.expires_on, '%Y-%m-%d')", "sortExpr": "guild_quests.expires_on", "label": "Expires On", "colType": "date", "align": "center", "defaultWidth": 108 },
+    { "name": "issued_by", "sqlExpr": "qi.full_name", "sortExpr": "guild_quests.issuer_id", "label": "Issued By", "colType": "text", "align": "left", "visible": false, "defaultWidth": 135 },
+    { "name": "year", "sqlExpr": "guild_quests.posted_year", "label": "Year", "colType": "int64", "align": "center", "visible": false, "defaultWidth": 70 },
+    { "name": "party_size", "sqlExpr": "guild_quests.party_size", "label": "Party", "colType": "int64", "align": "right", "aggregatable": true, "defaultWidth": 72 },
+    { "name": "supply_cost", "sqlExpr": "guild_quests.supply_cost", "label": "Supply Cost", "colType": "money", "align": "right", "aggregatable": true, "defaultWidth": 122 },
+    { "name": "gold_bounty", "sqlExpr": "guild_quests.gold_bounty", "label": "Gold Bounty ⚡", "colType": "money", "align": "right", "aggregatable": true, "defaultWidth": 132 },
+    { "name": "net_gold", "sqlExpr": "guild_quests.net_gold", "label": "Net Gold", "colType": "money", "align": "right", "aggregatable": true, "defaultWidth": 118 },
+    { "name": "roi_pct", "sqlExpr": "guild_quests.roi_pct", "label": "ROI %", "colType": "percent", "align": "right", "defaultWidth": 85 },
+    { "name": "rank_code", "sqlExpr": "qr.code", "sortExpr": "guild_quests.rank_id", "label": "Rank ⚡", "colType": "badge", "align": "center", "searchable": true, "defaultWidth": 82 },
+    { "name": "status_id", "sqlExpr": "CAST(guild_quests.status_id AS SIGNED)", "filterExpr": "guild_quests.status_id", "sortExpr": "guild_quests.status_id", "label": "Status ID", "colType": "int64", "align": "right", "visible": false, "defaultWidth": 70 },
+    { "name": "status_code", "sqlExpr": "qs.code", "sortExpr": "guild_quests.status_id", "label": "Status ⚡", "colType": "badge", "align": "center", "searchable": true, "defaultWidth": 98 },
+    { "name": "realm", "sqlExpr": "guild_quests.realm", "label": "Realm", "colType": "badge", "align": "center", "searchable": true, "defaultWidth": 88 }
+  ]
+}

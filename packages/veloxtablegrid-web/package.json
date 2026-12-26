@@ -1,0 +1,42 @@
+{
+  "name": "@veloxtablegrid/web",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Framework-agnostic virtualized & paginated Web SDK and <velox-table-grid> Web Component for millions of rows.",
+  "keywords": [
+    "datagrid",
+    "table",
+    "virtual-scroll",
+    "pagination",
+    "web-component",
+    "rust",
+    "wasm",
+    "high-performance",
+    "millions-of-rows"
+  ],
+  "main": "./dist-lib/veloxtablegrid.umd.js",
+  "module": "./dist-lib/veloxtablegrid.es.js",
+  "types": "./dist-lib/index.d.ts",
+  "files": [
+    "dist-lib"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/veloxtablegrid.es.js",
+      "require": "./dist-lib/veloxtablegrid.umd.js"
+    },
+    "./styles.css": "./dist-lib/web.css"
+  },
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "build:lib": "tsc --noEmit && vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json",
+    "preview": "vite preview --port 4173"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

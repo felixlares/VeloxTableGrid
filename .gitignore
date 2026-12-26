@@ -1,0 +1,25 @@
+# Rust
+/target
+Cargo.lock
+
+# Node / Web
+node_modules/
+dist/
+dist-lib/
+.vite/
+
+# WASM
+pkg/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log
+
+#personal guide
+docs/PERSONAL_GUIDE.es.md
