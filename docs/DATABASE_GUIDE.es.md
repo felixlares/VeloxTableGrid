@@ -8,6 +8,54 @@ VeloxTableGrid es **agnóstico a la base de datos**. Ya sea que uses el servidor
 
 ---
 
+## 0. Conectar tu Propia Base de Datos (MySQL / PostgreSQL / SQLite)
+
+Para conectar `veloxtablegrid-server` a cualquier tabla existente de tu base de datos:
+
+### Paso 1: Configura `DATABASE_URL` y `VTG_TABLE_CONFIG` en `.env`
+
+```env
+VTG_PORT=8088
+VTG_TABLE_CONFIG=my-orders.json
+
+# Elige tu motor de base de datos:
+# MySQL / MariaDB:
+DATABASE_URL=mysql://user:password@127.0.0.1:3306/my_database
+
+# PostgreSQL:
+# DATABASE_URL=postgres://user:password@127.0.0.1:5432/my_database
+
+# SQLite:
+# DATABASE_URL=sqlite://./my_database.db
+```
+
+### Paso 2: Crea un JSON mínimo para tu tabla (`my-orders.json`)
+
+```json
+{
+  "baseTable": "orders",
+  "fromClause": "orders",
+  "primaryKey": "orders.id",
+  "defaultSort": { "column": "id", "direction": "desc" },
+  "columns": [
+    { "id": "id", "label": "ID", "type": "number", "sqlExpr": "orders.id", "sortable": true },
+    { "id": "code", "label": "Código", "type": "string", "sqlExpr": "orders.code", "searchable": true, "sortable": true },
+    { "id": "customer", "label": "Cliente", "type": "string", "sqlExpr": "orders.customer_name", "searchable": true },
+    { "id": "status", "label": "Estado", "type": "string", "sqlExpr": "orders.status", "filterable": true, "sortable": true },
+    { "id": "total", "label": "Total", "type": "currency", "sqlExpr": "orders.total_amount", "sortable": true, "aggregate": "sum" },
+    { "id": "created_at", "label": "Fecha", "type": "string", "sqlExpr": "orders.created_at", "sortable": true }
+  ]
+}
+```
+
+### Paso 3: Arranca el servidor
+
+Ejecuta `.\veloxtablegrid-server.exe` (Windows) o `./veloxtablegrid-server` (Linux/macOS) — lee `.env` automáticamente y se conecta a tu base de datos.
+
+Para ejemplos completos con múltiples `LEFT JOIN`, revisa `examples/configs/mysql-quests.example.json` y `examples/configs/postgres-quests.example.json`.
+
+---
+
 ## 1. Define siempre `"baseTable"` cuando uses `JOIN`s (¡Crítico!)
 
 Si tu `fromClause` incluye `LEFT JOIN`s (por ejemplo uniendo `kingdoms`, `adventurers`, `guild_masters`, `quest_statuses`), define **siempre** `"baseTable"` en tu configuración JSON:

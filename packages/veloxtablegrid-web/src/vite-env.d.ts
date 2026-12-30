@@ -4,3 +4,6 @@ declare module '*?worker&inline' {
   };
   export default workerConstructor;
 }
+
+declare const __VTG_VERSION__: string;
+declare const __VTG_PACKAGE__: string;

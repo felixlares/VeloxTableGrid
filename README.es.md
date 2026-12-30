@@ -39,6 +39,10 @@ veloxtablegrid/
 
 Descarga los binarios listos para ejecutar en **Windows, Linux y macOS** (`veloxtablegrid-server`) junto con el bundle frontend embebible (`veloxtablegrid-web-dist`) desde **[GitHub Releases](https://github.com/felixlares/VeloxTableGrid/releases)**.
 
+1. Descomprime `veloxtablegrid-server-<tu-os>` desde el último release.
+2. Copia `.env.example` a `.env` y configura tu `DATABASE_URL` y `VTG_TABLE_CONFIG` (los ejemplos vienen incluidos en `examples/configs/`).
+3. Ejecuta `.\veloxtablegrid-server.exe` (Windows) o `./veloxtablegrid-server` (Linux/macOS), e incluye `web.css` y `veloxtablegrid.umd.js` de `veloxtablegrid-web-dist` en tu aplicación web apuntando a `http://127.0.0.1:8088` *(sirve tu HTML por `http://` o `https://`, ya que los navegadores bloquean Web Workers en `file://`)*.
+
 ---
 
 ## Inicio Rápido 1: Demo Web Local (1M–3M filas en Web Worker)

@@ -8,6 +8,54 @@ VeloxTableGrid is **database-agnostic**. Whether you run the native Rust server 
 
 ---
 
+## 0. Connecting Your Own Database (MySQL / PostgreSQL / SQLite)
+
+To point `veloxtablegrid-server` at any existing table in your database:
+
+### Step 1: Configure `DATABASE_URL` and `VTG_TABLE_CONFIG` in `.env`
+
+```env
+VTG_PORT=8088
+VTG_TABLE_CONFIG=my-orders.json
+
+# Pick your database engine:
+# MySQL / MariaDB:
+DATABASE_URL=mysql://user:password@127.0.0.1:3306/my_database
+
+# PostgreSQL:
+# DATABASE_URL=postgres://user:password@127.0.0.1:5432/my_database
+
+# SQLite:
+# DATABASE_URL=sqlite://./my_database.db
+```
+
+### Step 2: Create a minimal table JSON (`my-orders.json`)
+
+```json
+{
+  "baseTable": "orders",
+  "fromClause": "orders",
+  "primaryKey": "orders.id",
+  "defaultSort": { "column": "id", "direction": "desc" },
+  "columns": [
+    { "id": "id", "label": "ID", "type": "number", "sqlExpr": "orders.id", "sortable": true },
+    { "id": "code", "label": "Order Code", "type": "string", "sqlExpr": "orders.code", "searchable": true, "sortable": true },
+    { "id": "customer", "label": "Customer", "type": "string", "sqlExpr": "orders.customer_name", "searchable": true },
+    { "id": "status", "label": "Status", "type": "string", "sqlExpr": "orders.status", "filterable": true, "sortable": true },
+    { "id": "total", "label": "Total", "type": "currency", "sqlExpr": "orders.total_amount", "sortable": true, "aggregate": "sum" },
+    { "id": "created_at", "label": "Created At", "type": "string", "sqlExpr": "orders.created_at", "sortable": true }
+  ]
+}
+```
+
+### Step 3: Start the server
+
+Run `.\veloxtablegrid-server.exe` (Windows) or `./veloxtablegrid-server` (Linux/macOS) — it automatically reads `.env` and connects to your database.
+
+For full multi-table `LEFT JOIN` examples, see `examples/configs/mysql-quests.example.json` and `examples/configs/postgres-quests.example.json`.
+
+---
+
 ## 1. Always Set `"baseTable"` When Using `JOIN`s (Critical!)
 
 If your `fromClause` contains `LEFT JOIN`s (for example joining `kingdoms`, `adventurers`, `guild_masters`, `quest_statuses`), **always** set `"baseTable"` in your JSON config:

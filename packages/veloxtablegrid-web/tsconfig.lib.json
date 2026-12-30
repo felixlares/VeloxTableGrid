@@ -10,6 +10,7 @@
   "include": [
     "src/index.ts",
     "src/types.ts",
+    "src/version.ts",
     "src/virtual-table.ts",
     "src/web-component.ts",
     "src/vite-env.d.ts"

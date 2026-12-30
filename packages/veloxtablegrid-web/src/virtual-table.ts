@@ -1,4 +1,5 @@
 import TableWorker from './table.worker?worker&inline';
+import { VERSION } from './version';
 import type {
   CellRenderer,
   CellValue,
@@ -17,6 +18,8 @@ import type {
 const MAX_BROWSER_SCROLL_PX = 10_000_000;
 
 export class VeloxTableGrid {
+  public static readonly VERSION: string = VERSION;
+
   private container: HTMLElement;
   private worker: Worker;
   private apiUrl: string;
@@ -128,6 +131,8 @@ export class VeloxTableGrid {
   private buildShellDOM(): void {
     this.container.innerHTML = '';
     this.container.classList.add('vtg-grid-root');
+    this.container.setAttribute('data-velox-product', 'VeloxTableGrid');
+    this.container.setAttribute('data-velox-version', VERSION);
 
     const headerWrap = document.createElement('div');
     headerWrap.className = 'vtg-header-wrap';

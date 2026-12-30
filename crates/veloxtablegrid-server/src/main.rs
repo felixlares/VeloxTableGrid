@@ -56,10 +56,15 @@ struct QueryParams {
     format: Option<String>,
 }
 
+const PRODUCT_NAME: &str = "VeloxTableGrid";
+const PRODUCT_VERSION: &str = env!("CARGO_PKG_VERSION");
+
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct HealthResponse {
     status: &'static str,
+    product: &'static str,
+    version: &'static str,
     engine: &'static str,
     total_rows: usize,
     columns: usize,
@@ -207,7 +212,10 @@ async fn run_server(loaded_env: Option<std::path::PathBuf>) {
         .with_state(state);
 
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
-    info!("VeloxTableGrid API listening on http://{}", addr);
+    info!(
+        "{} v{} API listening on http://{}",
+        PRODUCT_NAME, PRODUCT_VERSION, addr
+    );
 
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
     axum::serve(listener, app).await.unwrap();
@@ -216,6 +224,8 @@ async fn run_server(loaded_env: Option<std::path::PathBuf>) {
 async fn health(State(state): State<Arc<AppState>>) -> Json<HealthResponse> {
     Json(HealthResponse {
         status: "ok",
+        product: PRODUCT_NAME,
+        version: PRODUCT_VERSION,
         engine: state.backend.engine_name(),
         total_rows: state.backend.total_rows(),
         columns: state.backend.schema().len(),

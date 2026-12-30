@@ -1,4 +1,5 @@
 import { VeloxTableGrid } from './virtual-table';
+import { VERSION } from './version';
 import type { CellRenderer, EngineMode, FilterClause, ScrollMode, TelemetryStats } from './types';
 
 /**
@@ -6,6 +7,7 @@ import type { CellRenderer, EngineMode, FilterClause, ScrollMode, TelemetryStats
  * Drop into Laravel/Blade, React, Vue, Angular, Electron, or Mobile WebViews.
  */
 export class VeloxTableGridElement extends HTMLElement {
+  public static readonly VERSION: string = VERSION;
   public instance: VeloxTableGrid | null = null;
 
   connectedCallback(): void {
